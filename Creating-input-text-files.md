@@ -96,13 +96,14 @@ For example, if one would like to acquire 'CMS_scale_j_13TeV_2016' shape variati
 is either the process name itself, or the name specified by he `TemplateNameAlias` option if there is one. This is regardless of which syatematic variation is considered.
 Notice that the template inserted in the workspace will be given a unique name based on the process, decay channel, category, sqrts and data period.
 - If the process is compound and is gluon fusion-like based on the process name, as mentioned above, the expected template names are
-`T_[process name]_Sig` (SM signal a1^2 contribution), `T_[process name]_Sig_ai1_1_Re` (SM-BSM Signal component interference, scaling with a1^1*ai^1), `T_[process name]_Sig_ai1_2` (BSM signal ai^2 contribution);
-`T_[process name]_Int_Re` (SM sig. - bkg. interference, scaling with a1^1), `T_[process name]_Int_ai1_1_Re` (BSM sig. - bkg. interference, scaling with ai^1); and
+`T_[process name]_Sig` (SM signal `a1^2` contribution), `T_[process name]_Sig_ai1_1_Re` (SM-BSM Signal component interference, scaling with `a1^1*ai^1`),
+`T_[process name]_Sig_ai1_2` (BSM signal `ai^2` contribution);
+`T_[process name]_Int_Re` (SM sig. - bkg. interference, scaling with `a1^1`), `T_[process name]_Int_ai1_1_Re` (BSM sig. - bkg. interference, scaling with `ai^1`); and
 `T_[process name]_Bkg` (SM bkg.). If you are analyzing couplings and phases, you also need the 'Re'->'Im' templates.
 - If the process is compound and is EW-like instead, as mentioned above, the expected template names are
-`T_[process name]_Sig` (SM signal a1^4 contribution), `T_[process name]_Sig_ai1_1_Re` (SM-BSM signal component interference, scaling with a1^3*ai^1);
-`T_[process name]_Sig_ai1_2_PosDef` (or `T_[process name]_Sig_ai1_2_Re`, treated interchangibly if coupling phases are not analyzed) (SM-BSM signal component interference, scaling with a1^2*ai^2);
-`T_[process name]_Sig_ai1_3_Re` (SM-BSM signal component interference, scaling with a1^1*ai^3), `T_[process name]_Sig_ai1_4` (BSM signal ai^4 contribution);
-`T_[process name]_Int_Re` (SM sig. - bkg. interference, scaling with a1^2), `T_[process name]_Int_ai1_1_Re` (BSM sig. - bkg. interference, scaling with a1^1*ai^1),
-`T_[process name]_Int_ai1_2_Re` (BSM sig. - bkg. interference, scaling with ai^2); and
+`T_[process name]_Sig` (SM signal `a1^4` contribution), `T_[process name]_Sig_ai1_1_Re` (SM-BSM signal component interference, scaling with `a1^3*ai^1`);
+`T_[process name]_Sig_ai1_2_PosDef` (or `T_[process name]_Sig_ai1_2_Re`, treated interchangibly if coupling phases are not analyzed) (SM-BSM signal component interference, scaling with `a1^2*ai^2`);
+`T_[process name]_Sig_ai1_3_Re` (SM-BSM signal component interference, scaling with `a1^1*ai^3`), `T_[process name]_Sig_ai1_4` (BSM signal `ai^4` contribution);
+`T_[process name]_Int_Re` (SM sig. - bkg. interference, scaling with `a1^2`), `T_[process name]_Int_ai1_1_Re` (BSM sig. - bkg. interference, scaling with `a1^1*ai^1`),
+`T_[process name]_Int_ai1_2_Re` (BSM sig. - bkg. interference, scaling with `ai^2`); and
 `T_[process name]_Bkg` (SM bkg.).
