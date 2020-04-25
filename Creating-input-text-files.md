@@ -81,13 +81,13 @@ and `template`. The next set of entries specify for which processes the specifie
 - For 'param' uncertainties, since they are internal to the PDFs already, no process is specified. Instead, the syntax follows `[central value]:[1-sigma unc.]:[min. parameter value]:[max. parameter value]`.
 If the min. and max. values are not given, they default to -7 and +7, respectively.`This type is usually only relevant for the 'kbkg_gg' parameter.
 Notice that VBF, WH, and ZH processes have an equivalent 'kbkg_VBF' inside their PDF and normalization for future use, and this nuisance is frozen at the time of performing likelihood scans.
-- for 'template'-type uncertainties, the syntax is `[process]:[central value]:[deviation at the provided histogram variations]` as shown in Example (C1).
+- For 'template'-type uncertainties, the syntax is `[process]:[central value]:[deviation at the provided histogram variations]` as shown in Example (C1).
 The default range is [-3, +3], unless a different range is specified as in Example (C2). Additional options can be given through the 'Options:' entry.
 Currently, the options `normonly` (do not apply variation to shapes) and `shapeonly` (do not apply variation to the normalization) are supported.
 
 These specifiers finalize the input text file. As mentioned before, the user needs to provide input files with histograms using a naming convention consistent with the process and systematic names.
 The conventions are as follows:
-- The file names should always follow 'Hto[decay]_[category]_FinalTemplates_[process name]_[systematic variation].root' according to the input specifiers in each of the processes.
+- The file names should always follow `Hto[decay]_[category]_FinalTemplates_[process name]_[systematic variation].root` according to the input specifiers in each of the processes.
 - The '[systematic variation]' has to be either 'Nominal' for the central variation, or for any of the template-type variations, '[syst. name]Up' and '[syst. name]Down' (e.g. CMS_scale_j_13TeV_2016Up, CMS_scale_j_13TeV_2016Down).
 For example, if one would like to acquire 'CMS_scale_j_13TeV_2016' shape variations for the 'WH' process in the '2e2mu' channel and the 'JJVBFTagged' category, one would need the files
 `Hto2e2mu_JJVBFTagged_FinalTemplates_WH_Nominal.root` (central variation regardless of any systematic),
