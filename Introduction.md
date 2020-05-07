@@ -6,6 +6,28 @@ Based on the process name and systematic types, the histograms should be put at 
 This step is described in Section [Creating input text files](Creating-input-text-files).
 
 After writing the input text files and creating the files that contain the histograms, the script `makeWidthDatacards.py` can be used to run to collect them and convert them into a RooWorkspace.
+Then, one needs to run `text2workspace.py` script provided by the Higgs Combination tool. The model to use with this script would be `SpinZeroStructure.py::multiSignalSpinZeroHiggs`.
+Both steps are described in Section [Creating datacards and workspaces](Creating-datacards-and-workspaces).
 
-Finally, one needs to run `text2workspace.py` script provided by the Higgs Combination tool. The model to use with this script would be `SpinZeroStructure.py::multiSignalSpinZeroHiggs`.
+Once all steps are done, one can do variations of this command to run the likelihood scans:
+```
+# fai scan
+combine  -t -1 --points 101 -n myfaiscan \
+  -m 125 --redefineSignalPOIs=CMS_zz4l_fai1 --freezeParameters=GGsm,kbkg_VBF --setParameterRanges CMS_zz4l_fai1=0,1 \
+  -M MultiDimFit myws.root --algo=grid --X-rtd OPTIMIZE_BOUNDS=0 --X-rtd TMCSO_AdaptivePseudoAsimov=0 --alignEdges=1 --saveNLL \
+  --saveSpecifiedNuis=all --saveSpecifiedFunc=R,RV,RF,R_13TeV,RV_13TeV,RF_13TeV -v 3
 
+# GGsm scan (--freezeParameters=MH present only for SM-like on-shell data cards)
+combine  -t -1 --points 101 -n myfaiGGsmscan \
+  -m 125 --redefineSignalPOIs=GGsm --freezeParameters=CMS_zz4l_fai1,kbkg_VBF,MH --setParameterRanges GGsm=0,20:CMS_zz4l_fai1=0,1 \
+  -M MultiDimFit myws.root --algo=grid --X-rtd OPTIMIZE_BOUNDS=0 --X-rtd TMCSO_AdaptivePseudoAsimov=0 --alignEdges=1 --saveNLL \
+  --saveSpecifiedNuis=all --saveSpecifiedFunc=R,RV,RF,R_13TeV,RV_13TeV,RF_13TeV -v 3
+
+# fai-GGsm scan
+combine  -t -1 --points 101 -n myfaiGGsmscan \
+  -m 125 --redefineSignalPOIs=GGsm,CMS_zz4l_fai1 --freezeParameters=kbkg_VBF  --setParameterRanges GGsm=0,20:CMS_zz4l_fai1=0,1 \
+  -M MultiDimFit myws.root --algo=grid --X-rtd OPTIMIZE_BOUNDS=0 --X-rtd TMCSO_AdaptivePseudoAsimov=0 --alignEdges=1 --saveNLL \
+  --saveSpecifiedNuis=all --saveSpecifiedFunc=R,RV,RF,R_13TeV,RV_13TeV,RF_13TeV -v 3
+```
+
+Good luck!
